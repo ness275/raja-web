@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAJA CLUB ATHLETIC</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --bg: #154b1cf2;
+    --surface: hsl(130, 83%, 32%);
+    --surface2: #16c032;
+    --accent: #00ff11e2;
+    --accent2: #3ca935;
+    --accent3: #26850e;
+    --text: rgb(255, 255, 255);
+    --muted: #ffffffed;
+    --border: rgba(255,255,255,0.06);
+    --glow: rgba(12, 177, 89, 0.542);
+  }
+
+  html { scroll-behavior: smooth; }
+
+ body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR */
+
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.15s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 10px solid #33ff00;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s cubic-bezier(.25,.46,.45,.94);
+  }
+
+  /* NAV */
+   nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    background: rgba(25, 70, 19, 0.464);
+  }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+ 
+  .nav-cta {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 40px;
+    border: 1px solid rgba(254, 255, 252, 0.641);
+    color: var(--accent);
+    background: transparent;
+    cursor: none;
+    transition: all 0.25s;
+    letter-spacing: 0.3px;
+  }
+  .nav-cta:hover {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    box-shadow: 0 0 30px rgba(147, 250, 109, 0.3);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo-dot {
+    width: 50px; height: 54px;
+    border-radius: 100%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(0.8)} }
+ 
+  .logo-emblem {
+    width: 48px; height: 48px;
+    background: var(--verde-oscuro);
+    border: 1px solid var(--verde-brillante);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--verde-claro);
+    letter-spacing: 1px;
+  }
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--blanco);
+  }
+  .logo-sub {
+    font-size: 0.55rem; letter-spacing: 4px;
+    color: var(--verde-claro); display: block;
+    text-transform: uppercase; font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+  }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    color: var(--gris-claro); text-decoration: none;
+    font-size: 0.7rem; letter-spacing: 2.5px; text-transform: uppercase;
+    font-weight: 500; transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--verde-claro);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--verde-claro); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cart {
+    background: var(--verde);
+    color: var(--blanco);
+    border: none; padding: 0.7rem 1.6rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+    cursor: none; font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cart:hover { background: var(--verde-brillante); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: var(--negro-medio);
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: fixed 
+      url(https://en.7news.ma/wp-content/uploads/2025/05/raja.jpg)
+      ;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    height: 100vh;
+    margin: 0 ;
+    pointer-events: none;
+  }
+  .hero-left { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(34,163,79,0.15);
+    border: 1px solid rgba(34,163,79,0.4);
+    color: var(--verde-claro);
+    font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+    padding: 0.4rem 1rem; margin-bottom: 2rem;
+    font-weight: 600;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 700; line-height: 0.9;
+    margin-bottom: 2rem;
+    letter-spacing: -1px;
+  }
+  .hero-title span { color: var(--verde-claro); }
+  .hero-desc {
+    color: var(--gris);
+    font-size: 0.8rem; line-height: 1.9;
+    max-width: 420px; margin-bottom: 3rem;
+    letter-spacing: 0.5px;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; align-items: center;
+  }
+  .btn-primary {
+    background: var(--verde);
+    color: var(--blanco); border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem; letter-spacing: 2.5px; text-transform: uppercase;
+    font-weight: 600; cursor: none;
+    transition: all 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--verde-brillante);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(34,163,79,0.3);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--blanco);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 1rem 2rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 500; cursor: none;
+    transition: all 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover {
+    border-color: var(--verde-claro);
+    color: var(--verde-claro);
+  }
+  .hero-right {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .hero-product-display {
+    width: 420px; height: 520px;
+    position: relative;
+  }
+  .product-card-hero {
+    width: 100%; height: 100%;
+    background: var(--negro-medio);
+    border: 1px solid rgba(34,163,79,0.2);
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .product-card-hero2 {
+    width: 100%; height: 100%;
+    background: var(--negro-medio);
+    border: 1px solid rgba(34,163,79,0.2);
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .jersey-visual {
+    width: 240px; height: 280px;
+    position: relative;
+  }
+  .jersey-svg { width: 100%; height: 100%; }
+  .hero-product-meta {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2rem;
+    background: linear-gradient(transparent, rgba(8,12,9,0.95));
+  }
+  .product-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem; font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .product-price {
+    color: var(--verde-claro);
+    font-size: 1.2rem; font-weight: 700;
+    font-family: 'Syne', sans-serif;
+  }
+  .corner-accent {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    width: 60px; height: 60px;
+    border-top: 2px solid var(--verde);
+    border-right: 2px solid var(--verde);
+  }
+  .corner-accent-bl {
+    position: absolute; bottom: 1.5rem; left: 1.5rem;
+    width: 60px; height: 60px;
+    border-bottom: 2px solid var(--verde);
+    border-left: 2px solid var(--verde);
+  }
+  .badge-new {
+    position: absolute; top: 0.5rem; left: 1rem;
+    background: var(--verde);
+    color: var(--blanco);
+    font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.35rem 0.7rem; font-weight: 700;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    border-top: 1px solid rgba(34,163,79,0.15);
+    border-bottom: 1px solid rgba(34,163,79,0.15);
+    padding: 1.8rem 4rem;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--negro-suave);
+  }
+  .stat-item {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0.3rem;
+    border-right: 1px solid rgba(34,163,79,0.1);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--verde-claro);
+  }
+  .stat-label {
+    font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gris); font-weight: 500;
+  }
+
+  /* COLLECTIONS */
+  .section { padding: 6rem 4rem; }
+  .section-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; margin-bottom: 3.5rem;
+  }
+  .section-tag {
+    font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--verde-claro); margin-bottom: 0.8rem;
+    display: block; font-weight: 600;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem; font-weight: 700; line-height: 1;
+  }
+  .view-all {
+    color: var(--verde-claro); text-decoration: none;
+    font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 600; display: flex; align-items: center; gap: 0.5rem;
+    transition: gap 0.3s;
+  }
+  .view-all:hover { gap: 1rem; }
+
+  /* PRODUCT GRID */
+  .product-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(34,163,79,0.08);
+  }
+  .product-card {
+    background: var(--negro-suave);
+    position: relative; overflow: hidden;
+    cursor: none;
+    transition: transform 0.4s ease;
+    group: true;
+  }
+  .product-card:hover { transform: translateY(-6px); z-index: 2; }
+  .product-img-wrap {
+    height: 340px;
+    background: var(--negro-medio);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .product-img-wrap::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(34,163,79,0.08) 100%);
+  }
+  .product-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.3rem 0.7rem; font-weight: 700;
+    z-index: 1;
+  }
+  .badge-new-p { background: var(--verde); color: rgba(56, 161, 35); }
+  .badge-limited { background: var(--dorado); color: rgb(56, 161, 35); }
+  .badge-sale { background: #1a7a1c; color: rgb(255, 255, 255); }
+  .product-hover-btns {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 1.5rem;
+    background: linear-gradient(transparent, rgba(8,12,9,0.9));
+    display: flex; gap: 0.5rem;
+    transform: translateY(100%); transition: transform 0.3s ease;
+  }
+  .product-card:hover .product-hover-btns { transform: translateY(0); }
+  .btn-add-cart {
+    flex: 1; background: var(--verde);
+    color: white; border: none;
+    padding: 0.8rem; font-size: 0.65rem;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    font-weight: 600; cursor: none;
+    transition: background 0.3s;
+  }
+  .btn-add-cart:hover { background: var(--verde-brillante); }
+  .btn-wish {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white; padding: 0.8rem 1rem;
+    cursor: none; font-size: 1rem;
+    transition: all 0.3s;
+  }
+  .btn-wish:hover { background: rgba(34,163,79,0.3); }
+  .product-info {
+    padding: 1.5rem;
+    border-top: 1px solid rgba(34,163,79,0.12);
+  }
+  .product-cat {
+    font-size: 0.55rem; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--verde-claro); font-weight: 600; margin-bottom: 0.4rem;
+  }
+  .product-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem; font-weight: 700;
+    margin-bottom: 0.5rem; line-height: 1.2;
+  }
+  .product-footer {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .price { font-weight: 700; font-size: 1.1rem; color: var(--verde-claro); }
+  .price-old {
+    font-size: 0.85rem; color: var(--gris);
+    text-decoration: line-through; margin-right: 0.5rem;
+  }
+  .product-sizes {
+    display: flex; gap: 0.3rem;
+  }
+  .size {
+    width: 24px; height: 24px;
+    border: 1px solid rgba(34,163,79,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.55rem; color: var(--gris); font-weight: 600;
+    transition: all 0.2s;
+  }
+  .size:hover {
+    border-color: var(--verde-claro); color: var(--verde-claro);
+  }
+
+  /* FEATURED JERSEY */
+  .featured {
+    padding: 6rem 4rem;
+    background: var(--negro-suave);
+  }
+  .featured-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+  }
+  .featured-visual {
+    height: 600px;
+    background: var(--negro-medio);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .featured-visual::before {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 200px;
+    background: linear-gradient(transparent, rgba(34,163,79,0.08));
+  }
+  .featured-num {
+    position: absolute; top: -0.5rem; left: -1rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 12rem; font-weight: 700;
+    color: rgba(34,163,79,0.06); line-height: 1;
+    pointer-events: none; user-select: none;
+  }
+  .featured-content { position: relative; z-index: 1; }
+  .featured-season {
+    font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--verde-claro); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .featured-season::before {
+    content: ''; width: 40px; height: 1px; background: var(--verde-claro);
+  }
+  .featured-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem; font-weight: 700; line-height: 0.95;
+    margin-bottom: 1.5rem;
+  }
+  .featured-desc {
+    color: var(--gris);
+    font-size: 0.8rem; line-height: 1.9;
+    margin-bottom: 2.5rem;
+  }
+  .featured-specs {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-bottom: 2.5rem;
+  }
+  .spec-item {
+    padding: 1rem;
+    border: 1px solid rgba(34,163,79,0.15);
+    background: rgba(34,163,79,0.03);
+  }
+  .spec-label {
+    font-size: 0.55rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gris); margin-bottom: 0.3rem; font-weight: 600;
+  }
+  .spec-val {
+    font-size: 0.85rem; font-weight: 600; color: var(--blanco);
+  }
+  .featured-price-row {
+    display: flex; align-items: center; gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .featured-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: var(--verde-claro);
+  }
+  .featured-rating {
+    display: flex; gap: 0.3rem; align-items: center;
+  }
+  .star { color: var(--dorado); font-size: 0.8rem; }
+  .rating-num {
+    color: var(--gris); font-size: 0.75rem; margin-left: 0.3rem;
+  }
+
+  /* ACCESSORIES STRIP */
+  .accessories {
+    background:fixed 
+      url(https://sticker.ma/1836-large_default/sticker-raja-club-athletic-rca-.jpg);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    height: 100vh;
+    margin: 0 ;
+    padding: 6rem 4rem;
+  }
+  .acc-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1rem; margin-top: 3rem;
+  }
+  .acc-card{
+    background: #111;
+    border-radius: 25px;
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: 0.5s ease;
+    cursor: pointer;
+    border: 2px solid rgba(0,255,120,0.15);
+}
+
+/* Glow animation */
+.acc-card::before{
+    content: "";
+    position: absolute;
+    top: -120%;
+    left: -120%;
+    width: 300%;
+    height: 300%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(0,255,120,0.18),
+        transparent
+    );
+    transform: rotate(25deg);
+    transition: 0.8s;
+}
+
+/* Hover */
+.acc-card:hover::before{
+    top: -40%;
+    left: -40%;
+}
+
+.acc-card:hover{
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0,255,120,0.35);
+    border-color: #00ff88;
+}
+
+/* Image circle */
+.acc-icon{
+    width: 240px;
+    height: 240px;
+    margin: auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #00ff88;
+    position: relative;
+    transition: 0.5s ease;
+    background: #000;
+}
+
+.acc-icon img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s ease;
+}
+
+/* Zoom image */
+.acc-card:hover .acc-icon img{
+    transform: scale(1.12) rotate(3deg);
+}
+
+/* Neon border */
+.acc-card:hover .acc-icon{
+    box-shadow:
+        0 0 15px #00ff88,
+        0 0 40px rgba(0,255,120,0.5);
+}
+
+/* Title */
+.acc-name{
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 25px;
+    color: white;
+    transition: 0.3s;
+}
+
+/* Price */
+.acc-price{
+    color: #00ff88;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Text hover */
+.acc-card:hover .acc-name{
+    color: #00ff88;
+}
+  /* NEWSLETTER */
+  .newsletter {
+    margin: 0 4rem 6rem;
+    padding: 10rem 10rem;
+    background: rgba(39, 82, 46, 0.786);
+    border: 1px solid rgba(39, 82, 46, 0.341);
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 4rem;
+  }
+  .newsletter::before {
+    content: 'RAJA';
+    position: absolute; right: -2rem; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Syne', sans-serif;
+    font-size: 14rem; font-weight: 700;
+    color: rgba(34,163,79,0.04); line-height: 1;
+    pointer-events: none;
+  }
+  .newsletter-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.8rem; font-weight: 700; line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .newsletter-title span { color: var(--verde-claro); }
+  .newsletter-desc { color: var(--gris); font-size: 0.8rem; line-height: 1.8; }
+  .newsletter-form {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .newsletter-input {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(34,163,79,0.25);
+    color: var(--blanco);
+    padding: 1rem 1.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    outline: none; transition: border-color 0.3s;
+  }
+  .newsletter-input::placeholder { color: var(--gris); }
+  .newsletter-input:focus { border-color: var(--verde-claro); }
+  .newsletter-btn {
+    background: var(--verde);
+    color: white; border: none;
+    padding: 1rem 2rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700; cursor: none;
+    transition: background 0.3s;
+  }
+  .newsletter-btn:hover { background: var(--verde-brillante); }
+
+  /* FOOTER */
+  footer {
+    background: var(--accent3);
+    border-top: 1px solid rgba(34,163,79,0.12);
+    padding: 4rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+  }
+  .footer-brand .logo-text { font-size: 1.1rem; }
+  .footer-desc {
+    color: var(--gris); font-size: 0.75rem; line-height: 1.8;
+    margin: 1.5rem 0;
+  }
+  .social-links { display: flex; gap: 0.8rem; }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(34,163,79,0.25);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gris); text-decoration: none; font-size: 0.8rem;
+    transition: all 0.3s;
+  }
+  .social-link:hover { border-color: var(--verde-claro); color: var(--verde-claro); }
+  .footer-col h4 {
+    font-size: 0.6rem; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--verde-claro); font-weight: 600; margin-bottom: 1.5rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-col ul a {
+    color: var(--gris); text-decoration: none;
+    font-size: 0.78rem; transition: color 0.3s;
+  }
+  .footer-col ul a:hover { color: var(--blanco); }
+  .footer-bottom {
+    background: var(--negro);
+    padding: 1.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(34,163,79,0.08);
+  }
+  .footer-copy {
+    font-size: 0.7rem; color: var(--gris);
+    letter-spacing: 1px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  .float-anim { animation: float 4s ease-in-out infinite; }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeSlideIn 0.8s ease forwards; }
+  .fade-in-delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .fade-in-delay-2 { animation-delay: 0.25s; opacity: 0; }
+  .fade-in-delay-3 { animation-delay: 0.4s; opacity: 0; }
+
+  /* Page nav */
+  .page-links {
+    position: fixed; right: 2rem; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 1rem; z-index: 100;
+  }
+  .page-link {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(34,163,79,0.3);
+    text-decoration: none; transition: all 0.3s;
+    display: block;
+  }
+  .page-link:hover, .page-link.active {
+    background: var(--verde-claro);
+    transform: scale(1.5);
+  }
+  footer p { font-size: 13px; color: var(--muted); }
+
+  .imgraja{
+    image-orientation: flip;
+    size: 50px;
+  }
+   .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+ 
+  .feature-card {
+    padding: 40px 36px;
+    background: var(--surface);
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+ 
+  /* Floating orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(80px);
+    opacity: 0.5;
+  }
+  .orb1 { width: 400px; height: 400px; background: rgba(13, 35, 7, 0.12); top: -100px; left: -100px; animation: orb1 20s ease-in-out infinite; }
+  .orb2 { width: 300px; height: 300px; background: rgba(24, 181, 10, 0.7); bottom: 100px; right: -50px; animation: orb2 15s ease-in-out infinite; }
+  @keyframes orb1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,40px)} }
+  @keyframes orb2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,-30px)} }
+</style>
+</head>
+<body>
+ 
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+ 
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+ 
+<nav>
+  <div class="logo">
+    <div class="logo-dot" ></div><a href="mi primera html.html"><img src="https://upload.wikimedia.org/wikipedia/fr/thumb/8/85/Logo_Raja_Club_Athletic.svg/500px-Logo_Raja_Club_Athletic.svg.png"class="logo-dot"></a>
+    RAJA CLUB ATHLETIC
+  </div>
+  <ul class="nav-links">
+    <li><a href="raja2.html">STORE</a></li>
+    <li><a href="raja3.html">TICKETS</a></li>
+    <li><a href="#">DOCS</a></li>
+    <li><a href="#">BLOG</a></li>
+  </ul>
+  <button class="nav-cta">Empezar gratis</button>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-left fade-in">
+    <div class="hero-tag">⚽ Temporada 2025/26 — Colección Oficial</div>
+    <h1 class="hero-title">
+      Viste los<br>
+      <span>Colores</span><br>
+      del Raja
+    </h1>
+    <p class="hero-desc">
+      Equipación oficial del Raja Club Athletic. Diseño premium, calidad superior. 
+      Lleva los colores verde y negro con orgullo donde vayas.
+    </p>
+    <div class="hero-cta">
+      <a href="#" class="btn-primary">Ver Colección</a>
+      <a href="#" class="btn-outline">Novedades →</a>
+    </div>
+  </div>
+  <div class="hero-right fade-in fade-in-delay-2">
+     <div class="product-card">
+      
+    <div class="hero-product-display">
+      
+      <div class="product-card-hero">
+        <img width="500px" height="550px" src="https://mir-s3-cdn-cf.behance.net/project_modules/hd_webp/96ffe659403353.5a20872f887aa.png">
+        <div class="corner-accent"></div>
+        <div class="corner-accent-bl"></div>
+        <div class="badge-new">Nueva Temporada</div>
+        
+        <div class="jersey-visual float-anim">
+        </div>
+        <div class="hero-product-meta">
+          <div class="product-name">Camiseta Titular 25/26</div>
+          <div class="product-price">85 €</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num">1949</div>
+    <div class="stat-label">Fundado</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">+50K</div>
+    <div class="stat-label">Productos Vendidos</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Oficial & Licenciado</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">24h</div>
+    <div class="stat-label">Envío Express</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="coleccion">
+  <div class="section-header">
+    <div>
+      <span class="section-tag">Colección Principal</span>
+      <h2 class="section-title">Equipación<br>Oficial</h2>
+    </div>
+    <a href="#" class="view-all">Ver Todo →</a>
+  </div>
+  <div class="product-grid">
+    <!-- Product 1 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <span class="product-badge badge-new-p">Nueva</span>
+        <img width="545px" height="385px" src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/74ec0949796271.58c2f1dd561f3.png">
+        <div class="product-hover-btns">
+          <button class="btn-add-cart">Añadir al Carrito</button>
+          <button class="btn-wish">♡</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Camiseta</div>
+        <div class="product-title">Camiseta Titular 25/26</div>
+        <div class="product-footer">
+          <div class="price">85 €</div>
+          <div class="product-sizes">
+            <div class="size">S</div><div class="size">M</div>
+            <div class="size">L</div><div class="size">XL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Product 2 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img width="545px" height="385px" src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/dcaf8649796271.58c2f1dd569a1.png">
+        <span class="product-badge badge-limited">Edición Limitada</span>
+        
+        <div class="product-hover-btns">
+          <button class="btn-add-cart">Añadir al Carrito</button>
+          <button class="btn-wish">♡</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Camiseta</div>
+        <div class="product-title">Camiseta Visitante 25/26</div>
+        <div class="product-footer">
+          <div class="price">85 €</div>
+          <div class="product-sizes">
+            <div class="size">S</div><div class="size">M</div>
+            <div class="size">L</div><div class="size">XL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Product 3 -->
+    <div class="product-card">
+      <div class="product-img-wrap">
+        <img width="545px" height="385px" src="https://mir-cdn.behance.net/v1/rendition/project_modules/max_632_webp/679d9c49796271.58c2f1dd54fab.png">
+        <span class="product-badge badge-sale">-20%</span>
+        <div class="product-hover-btns">
+          <button class="btn-add-cart">Añadir al Carrito</button>
+          <button class="btn-wish">♡</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Camiseta</div>
+        <div class="product-title">Camiseta Tercera 25/26</div>
+        <div class="product-footer">
+          <div>
+            <span class="price-old">75 €</span>
+            <span class="price">60 €</span>
+          </div>
+          <div class="product-sizes">
+            <div class="size">S</div><div class="size">M</div>
+            <div class="size">L</div><div class="size">XL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Capacidades</div>
+  <h2 class="section-title">Todo lo que necesitas para escalar</h2>
+
+<!-- FEATURED -->
+<section class="featured" id="destacado">
+  <div class="featured-inner">
+    <div class="featured-visual">
+      <div class="featured-num">77</div>
+      <img width="1300px" height="500px" src="https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/99eb0140790991.578d9001c9d7d.png">
+    </div>
+    <div class="featured-content">
+      <div class="featured-season">Producto Destacado</div>
+      <h2 class="featured-title">Chándal Oficial<br>Raja CA 2025/26</h2>
+      <p class="featured-desc">
+        El chándal oficial del Raja Club Athletic combina comodidad premium con el estilo 
+        característico del equipo. Fabricado con materiales técnicos de alta calidad, 
+        ideal tanto para el entrenamiento como para el uso diario.
+      </p>
+      <div class="featured-specs">
+        <div class="spec-item">
+          <div class="spec-label">Material</div>
+          <div class="spec-val">Polyester 88% / Elastano 12%</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Tecnología</div>
+          <div class="spec-val">DryFit Pro™</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Tallas</div>
+          <div class="spec-val">XS — 3XL</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Licencia</div>
+          <div class="spec-val">Producto Oficial</div>
+        </div>
+      </div>
+      <div class="featured-price-row">
+        <div class="featured-price">129 €</div>
+        <div class="featured-rating">
+          <span class="star">★★★★★</span>
+          <span class="rating-num">(4.9 · 342 reseñas)</span>
+        </div>
+      </div>
+      <a href="#" class="btn-primary">Comprar Ahora</a>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESSORIES -->
+<section class="accessories" id="accesorios">
+  <div class="section-header">
+    <div>
+      <span class="section-tag">Complementos</span>
+      <h2 class="section-title">Accesorios<br>del Club</h2>
+    </div>
+    <a href="#" class="view-all">Ver Todo →</a>
+  </div>
+  <div class="acc-grid">
+    <div class="acc-card">
+      <div class="acc-icon" ><img width="250px" height="200px" src="C:\Users\usuario3.N-1889.000\Desktop\pagina raja\balon.png"></div>
+      <div class="acc-name">Balón Oficial</div>
+      <div class="acc-price">35 €</div>
+    </div>
+
+    <div class="acc-card">
+     <div class="acc-icon" ><img width="250px" height="200px"src="C:\Users\usuario3.N-1889.000\Desktop\pagina raja\gorra.png"></div>
+      <div class="acc-name">Gorra Raja </div>
+      <div class="acc-price">22 €</div>
+    </div>
+    <div class="acc-card">
+      <div class="acc-icon" ><img width="250px" height="200px" src="C:\Users\usuario3.N-1889.000\Desktop\pagina raja\camiseta.png"></div>
+      <div class="acc-name">Camiseta RAJA</div>
+      <div class="acc-price">45 €</div>
+    </div>
+    <div class="acc-card">
+      <div class="acc-icon" ><img width="250px" height="200px" src="C:\Users\usuario3.N-1889.000\Desktop\pagina raja\chandal.png"></div>
+      <div class="acc-name">CHANDAL 2026</div>
+      <div class="acc-price">55 €</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div>
+    <h3 class="newsletter-title">Sé el primero en<br><span>conocer las novedades</span></h3>
+    <p class="newsletter-desc">Recibe ofertas exclusivas, lanzamientos de nuevas colecciones y noticias del Raja Club Athletic antes que nadie.</p>
+  </div>
+  <div class="newsletter-form">
+    <input type="email" class="newsletter-input" placeholder="Tu correo electrónico">
+    <button class="newsletter-btn">Suscribirme — ¡Es Gratis!</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="nav-logo">
+      <div class="logo">
+    <div class="logo-dot" ></div><a href="mi primera html.html"><img src="https://upload.wikimedia.org/wikipedia/fr/thumb/8/85/Logo_Raja_Club_Athletic.svg/500px-Logo_Raja_Club_Athletic.svg.png"class="logo-dot"></a>
+        RAJA CLUB ATHLETIC
+  </div>
+    </div>
+    <p class="footer-desc">La tienda oficial del Raja Club Athletic. Equipación y accesorios con licencia oficial del club. Envíos a toda Europa.</p>
+    <div class="social-links">
+      <a href="#" class="social-link">ig</a>
+      <a href="#" class="social-link">tw</a>
+      <a href="#" class="social-link">fb</a>
+      <a href="#" class="social-link">yt</a>
+    </div>
+  </div>
+  <div class="footer-col">
+    <h4>Tienda</h4>
+    <ul>
+      <li><a href="#">Novedades</a></li>
+      <li><a href="#">Camisetas</a></li>
+      <li><a href="#">Chándales</a></li>
+      <li><a href="#">Calzado</a></li>
+      <li><a href="#">Accesorios</a></li>
+      <li><a href="#">Outlet</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Ayuda</h4>
+    <ul>
+      <li><a href="#">Tallas</a></li>
+      <li><a href="#">Envíos</a></li>
+      <li><a href="#">Devoluciones</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h4>Club</h4>
+    <ul>
+      <li><a href="raja-docs.html">Historia</a></li>
+      <li><a href="raja-docs.html">Plantilla</a></li>
+      <li><a href="raja-tickets.html">Entradas</a></li>
+      <li><a href="#">Socios</a></li>
+      <li><a href="#">Academia</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <div class="footer-copy">© 2025 Raja Club Athletic. Todos los derechos reservados.</div>
+  <div class="footer-copy">Diseñado con ❤ para los Ultras Verde</div>
+</div>
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+ 
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = (mx - 6) + 'px';
+    cursor.style.top = (my - 6) + 'px';
+  });
+ 
+  function animRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+ 
+  document.querySelectorAll('button, a').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2.5)';
+      cursor.style.opacity = '0.5';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      cursor.style.opacity = '1';
+    });
+  });
+ 
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.style.animation = 'fadeUp 0.7s ease both';
+    });
+  }, { threshold: 0.1 });
+ 
+  document.querySelectorAll('.feature-card').forEach((c, i) => {
+    c.style.opacity = '0';
+    c.style.animationDelay = i * 0.08 + 's';
+    observer.observe(c);
+  });
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAJA CLUB ATHLETIC</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green:   #006400;
+      --green-l: #008a00;
+      --green-g: #00a000;
+      --gold:    #c8a94e;
+      --black:   #0a0a0a;
+      --off-black:#111;
+      --white:   #f8f6f0;
+      --grey:    #1e1e1e;
+      --border:  rgba(200,169,78,.25);
+      --bg: #154b1cf2;
+      --surface: hsl(130, 83%, 32%);
+      --surface2: #16c032;
+      --accent: #00ff11e2;
+      --accent2: #3ca935;
+      --accent3: #26850e;
+      --text: rgb(255, 255, 255);
+      --muted: #ffffffed;
+      --border: rgba(255,255,255,0.06);
+      --glow: rgba(12, 177, 89, 0.542);
+    }
+ 
+    
+ 
+ html { scroll-behavior: smooth; }
+
+ body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: none;
+  }
+ 
+    /* ── HERO ── */
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex; flex-direction:column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+     /* NAV */
+   nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    background: rgba(25, 70, 19, 0.464);
+  }
+  
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    color: var(--gris-claro); text-decoration: none;
+    font-size: 0.7rem; letter-spacing: 2.5px; text-transform: uppercase;
+    font-weight: 500; transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--verde-claro);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--verde-claro); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cart {
+    background: var(--verde);
+    color: var(--blanco);
+    border: none; padding: 0.7rem 1.6rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+    cursor: none; font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .nav-cart:hover { background: var(--verde-brillante); transform: translateY(-1px); }
+
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(0.8)} }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    display: flex; 
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-dot {
+    width: 54px; height: 60px;
+    border-radius: 100%;
+    animation: pulse 2s infinite;
+  }
+  .logo-img{
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    margin-top: 8px;
+    border-radius: 100%;
+  }
+  .logo-emblem {
+    width: 48px; height: 48px;
+    background: var(--verde-oscuro);
+    border: 1px solid var(--verde-brillante);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--verde-claro);
+    letter-spacing: 1px;
+  }
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--blanco);
+  }
+  .logo-sub {
+    font-size: 0.55rem; letter-spacing: 4px;
+    color: var(--verde-claro); display: block;
+    text-transform: uppercase; font-family: 'Montserrat', sans-serif;
+    font-weight: 500;
+  }
+   /* NAV */
+   nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    background: rgba(25, 70, 19, 0.464);
+  }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+ 
+  .nav-cta {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 40px;
+    border: 1px solid rgba(254, 255, 252, 0.641);
+    color: var(--accent);
+    background: transparent;
+    cursor: none;
+    transition: all 0.25s;
+    letter-spacing: 0.3px;
+  }
+  .nav-cta:hover {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    box-shadow: 0 0 30px rgba(147, 250, 109, 0.3);
+  }
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.15s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 10px solid #33ff00;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s cubic-bezier(.25,.46,.45,.94);
+  }
+ 
+    /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  /* VIDEO BACKGROUND */
+.hero-video{
+  position:absolute;
+  inset:0;
+
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  z-index:0;
+}
+
+/* Overlay cinematic */
+.hero::after{
+  content:'';
+  position:absolute;
+  inset:0;
+
+  background:rgba(0,0,0,0.45);
+
+  z-index:0;
+}
+.hero-left,
+.hero-content,
+nav{
+  position:relative;
+  z-index:2;
+}
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: var(--negro-medio);
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: fixed 
+      url(https://wallpapercave.com/wp/wp10091128.jpg)
+      ;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    
+    margin: 0 ;
+    pointer-events: none;
+  }
+  .hero-left { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(34,163,79,0.15);
+    border: 1px solid rgba(34,163,79,0.4);
+    color: var(--verde-claro);
+    font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+    padding: 0.4rem 1rem; margin-bottom: 2rem;
+    font-weight: 600;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 700; line-height: 0.9;
+    margin-bottom: 2rem;
+    letter-spacing: -1px;
+  }
+  .hero-title span { color: var(--verde-claro); }
+  .hero-desc {
+    color: var(--gris);
+    font-size: 0.8rem; line-height: 1.9;
+    max-width: 420px; margin-bottom: 3rem;
+    letter-spacing: 0.5px;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; align-items: center;
+  }
+    .hero-bg {
+      position:absolute; inset:0; z-index:0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 40%, rgba(0,100,0,.45) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 80% 80%, rgba(0,80,0,.2) 0%, transparent 60%),
+        var(--black);
+    }
+ 
+    .hero-stripes {
+      position:absolute; inset:0; z-index:0;
+      background: repeating-linear-gradient(
+        135deg,
+        transparent 0px,
+        transparent 60px,
+        rgba(255,255,255,.012) 60px,
+        rgba(255,255,255,.012) 61px
+      );
+    }
+ 
+    .hero-circle {
+      position:absolute;
+      width:640px; height:640px;
+      border-radius:50%;
+      border: 1px solid rgba(0,140,0,.18);
+      top:50%; left:50%;
+      transform:translate(-50%,-50%);
+      animation: heroPulse 6s ease-in-out infinite;
+    }
+    .hero-circle:nth-child(2){ width:820px;height:820px; border-color:rgba(0,120,0,.1); animation-delay:2s;}
+    .hero-circle:nth-child(3){ width:1020px;height:1020px; border-color:rgba(0,100,0,.06); animation-delay:4s;}
+ 
+    @keyframes heroPulse {
+  0%,100%{
+     opacity:.6;
+     transform:translate(-50%,-50%) scale(1);
+  }
+
+  50%{
+     opacity:1;
+     transform:translate(-50%,-50%) scale(1.04);
+  }
+}
+ 
+    .crest {
+      position:relative; z-index:2;
+      width:110px; height:110px;
+      margin-bottom:2rem;
+      filter: drop-shadow(0 0 30px rgba(0,180,0,.5));
+      animation: fadeDown .9s ease both;
+    }
+ 
+    .hero-tag {
+      position:relative; z-index:2;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3.5rem,10vw,8rem);
+      letter-spacing:.05em;
+      line-height:.9;
+      background: linear-gradient(180deg, #ffffff 0%, #aaffaa 60%, var(--green-g) 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      animation: fadeDown .9s .2s ease both;
+    }
+ 
+    .hero-sub {
+      position:relative; z-index:2;
+      font-family: 'Syne', sans-serif;
+      font-size:1.05rem; font-weight:300;
+      letter-spacing:.35em; text-transform:uppercase;
+      color: var(--gold);
+      margin-top:.8rem;
+      animation: fadeDown .9s .4s ease both;
+    }
+ 
+    .hero-divider {
+      position:relative; z-index:2;
+      width:120px; height:1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 1.8rem auto;
+      animation: fadeDown .9s .5s ease both;
+    }
+ 
+    .hero-desc {
+      position:relative; z-index:2;
+      max-width:520px;
+      font-size:.8rem; letter-spacing:.12em; text-transform:uppercase;
+      color:rgba(255,255,255,.45);
+      line-height:1.9;
+      animation: fadeDown .9s .6s ease both;
+    }
+ 
+    .scroll-cta {
+      position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%);
+      z-index:2;
+      display:flex; flex-direction:column; align-items:center; gap:.5rem;
+      font-size:.65rem; letter-spacing:.25em; text-transform:uppercase;
+      color:rgba(255,255,255,.3);
+      animation: float 2.5s ease-in-out infinite;
+    }
+    .scroll-cta svg { width:18px; opacity:.4; }
+ 
+    @keyframes float {
+      0%,100%{ transform:translateX(-50%) translateY(0); }
+      50%{ transform:translateX(-50%) translateY(8px); }
+    }
+ 
+    @keyframes fadeDown {
+      from{ opacity:0; transform:translateY(-18px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+ 
+    /* ── SECTION TITLE ── */
+  .section { padding: 6rem 4rem; }
+  .section-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; margin-bottom: 3.5rem;
+  }
+  .section-tag {
+    font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--verde-claro); margin-bottom: 0.8rem;
+    display: block; font-weight: 600;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem; font-weight: 700; line-height: 1;
+  }
+  .view-all {
+    color: var(--verde-claro); text-decoration: none;
+    font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 600; display: flex; align-items: center; gap: 0.5rem;
+    transition: gap 0.3s;
+  }
+  .view-all:hover { gap: 1rem; }
+    .section {
+      position:relative; z-index:1;
+      padding: 6rem 2rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+ 
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size:.75rem;
+      letter-spacing:.4em;
+      color: var(--gold);
+      margin-bottom:.8rem;
+    }
+ 
+
+ 
+    .section-title em {
+      font-style:italic;
+      color: var(--green-g);
+    }
+ 
+    .section-rule {
+      width:60px; height:2px;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      margin: 1.4rem 0 3rem;
+    }
+ 
+    /* ── MATCH CARDS GRID ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2px;
+    }
+ 
+    /* ── MATCH CARD ── */
+    .card {
+      position:relative;
+      background: var(--off-black);
+      border: 1px solid rgba(0,120,0,.12);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .4s cubic-bezier(.22,1,.36,1),
+                  border-color .4s ease,
+                  box-shadow .4s ease;
+    }
+ 
+    .card::before {
+      content:'';
+      position:absolute; inset:0;
+      background: linear-gradient(135deg, rgba(0,100,0,.08) 0%, transparent 60%);
+      z-index:0;
+      transition: opacity .4s;
+    }
+ 
+    .card:hover {
+      transform: translateY(-6px) scale(1.012);
+      border-color: rgba(0,180,0,.35);
+      box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 30px rgba(0,150,0,.12);
+      z-index:2;
+    }
+ 
+    .card:hover::before { opacity:2; }
+ 
+    .card-top {
+      position:relative; z-index:1;
+      padding: 1.8rem 1.8rem 1.2rem;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+ 
+    .card-badge {
+      display:inline-flex; align-items:center; gap:.4rem;
+      font-family: 'Syne', sans-serif;
+      font-size:.68rem; letter-spacing:.3em;
+      color: var(--gold);
+      background: rgba(200,169,78,.08);
+      border: 1px solid rgba(200,169,78,.2);
+      padding:.28rem .7rem;
+      margin-bottom:1.1rem;
+    }
+ 
+    .card-badge .dot {
+      width:5px; height:5px; border-radius:50%;
+      background: var(--green-g);
+      animation: blink 1.8s ease-in-out infinite;
+    }
+ 
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:.2} }
+ 
+    .card-matchup {
+      display:flex; align-items:center; justify-content:space-between;
+      gap:1rem;
+    }
+ 
+    .team {
+      display:flex; flex-direction:column; align-items:center; gap:.45rem;
+      flex:1;
+    }
+ 
+    .team-emblem {
+      width:52px; height:52px;
+      border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-family: 'Syne', sans-serif;
+      font-size:1.1rem;
+      letter-spacing:.05em;
+      color:#fff;
+      position:relative;
+    }
+ 
+    .team-emblem.raja {
+      background: radial-gradient(circle at 30% 30%, #008a00, #004400);
+      box-shadow: 0 0 20px rgba(0,150,0,.35);
+    }
+ 
+    .team-emblem.away {
+      background: radial-gradient(circle at 30% 30%, #2a2a2a, #111);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+ 
+    .team-name {
+      font-family: 'Syne', sans-serif;
+      font-size:.82rem; font-weight:600;
+      letter-spacing:.06em;
+      text-align:center;
+      color:rgba(255,255,255,.85);
+    }
+ 
+    .vs-block {
+      display:flex; flex-direction:column; align-items:center;
+      gap:.2rem;
+    }
+ 
+    .vs-text {
+      font-family: 'Syne', sans-serif;
+      font-size:1.6rem;
+      color: rgba(255,255,255,.12);
+      letter-spacing:.1em;
+    }
+ 
+    .vs-date {
+      font-size:.62rem; letter-spacing:.12em; text-transform:uppercase;
+      color:rgba(255,255,255,.35);
+    }
+ 
+    /* INFO ROW */
+    .card-info {
+      position:relative; z-index:1;
+      padding: 1rem 1.8rem;
+      display:flex; flex-direction:column; gap:.55rem;
+    }
+ 
+    .info-row {
+      display:flex; align-items:center; gap:.6rem;
+      font-size:.7rem; letter-spacing:.08em; text-transform:uppercase;
+      color:rgba(255,255,255,.4);
+    }
+ 
+    .info-row svg { width:12px; flex-shrink:0; opacity:.6; }
+    .info-row span { color:rgba(255,255,255,.65); }
+ 
+    /* TICKET SELECT */
+    .card-select {
+      position:relative; z-index:1;
+      padding: 1rem 1.8rem;
+      display:flex; gap:.5rem; flex-wrap:wrap;
+    }
+ 
+    .zone-btn {
+      flex:1; min-width:70px;
+      padding:.5rem .4rem;
+      background: transparent;
+      border: 1px solid rgba(0,130,0,.3);
+      color:rgba(255,255,255,.55);
+      font-family: 'Syne', sans-serif;
+      font-size:.62rem; letter-spacing:.1em; text-transform:uppercase;
+      cursor:pointer;
+      transition: all .25s;
+    }
+ 
+    .zone-btn:hover, .zone-btn.active {
+      background: rgba(0,130,0,.18);
+      border-color: var(--green-g);
+      color:#fff;
+    }
+ 
+    .zone-price {
+      display:block;
+      font-family: 'Syne', sans-serif;
+      font-size:1rem;
+      letter-spacing:.05em;
+      color: var(--gold);
+      margin-top:.15rem;
+    }
+ 
+    /* CTA BUTTON */
+    .card-footer {
+      position:relative; z-index:1;
+      padding: 0 1.8rem 1.8rem;
+    }
+ 
+    .buy-btn {
+      width:100%;
+      padding:.95rem;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-l) 100%);
+      border: none;
+      color:#fff;
+      font-family: 'Syne', sans-serif;
+      font-size:1rem; letter-spacing:.2em;
+      cursor:pointer;
+      position:relative; overflow:hidden;
+      transition: filter .3s, transform .2s;
+    }
+ 
+    .buy-btn::after {
+      content:'';
+      position:absolute; inset:0;
+      background: linear-gradient(135deg, rgba(255,255,255,.12) 0%, transparent 60%);
+      opacity:0;
+      transition: opacity .3s;
+    }
+ 
+    .buy-btn:hover { filter:brightness(1.18); transform:scaleY(.97); }
+    .buy-btn:hover::after { opacity:1; }
+ 
+    .buy-btn:active { transform:scaleY(.94); }
+ 
+    /* SOLD OUT */
+    .card.sold-out .buy-btn {
+      background: rgba(255,255,255,.04);
+      color:rgba(255,255,255,.25);
+      cursor:not-allowed;
+      filter:none;
+    }
+ 
+    .sold-banner {
+      position:absolute; top:1.4rem; right:1.4rem;
+      font-family: 'Syne', sans-serif;
+      background: #7a0000;
+      color:#fff;
+      padding:.2rem .6rem;
+      z-index:3;
+    }
+ 
+    /* FEATURED */
+    .card.featured {
+      border-color: rgba(200,169,78,.28);
+      background: linear-gradient(180deg, rgba(200,169,78,.04) 0%, var(--off-black) 40%);
+    }
+ 
+    .card.featured::after {
+      content:'FEATURED';
+      position:absolute; top:0; left:0;
+      font-family: 'Syne', sans-serif;
+      background: var(--gold);
+      color:var(--black);
+      padding:.25rem .8rem;
+      z-index:3;
+    }
+ 
+    /* ── FOOTER ── */
+    footer {
+      position:relative; z-index:1;
+      border-top: 1px solid rgba(255,255,255,.05);
+      padding: 3rem 2rem;
+      text-align:center;
+    }
+ 
+   .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-size:1.6rem; letter-spacing:.2em;
+      background: linear-gradient(135deg, var(--green-g), var(--gold));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      margin-bottom:.6rem;
+    }
+ 
+    .footer-copy {
+      font-size:.65rem; letter-spacing:.15em; text-transform:uppercase;
+      color:rgba(255,255,255,.2);
+    }
+ 
+    /* ── MODAL ── */
+    .overlay {
+      position:fixed; inset:0; z-index:100;
+      background: rgba(0,0,0,.85);
+      backdrop-filter:blur(12px);
+      display:flex; align-items:center; justify-content:center;
+      padding:1rem;
+      opacity:0; pointer-events:none;
+      transition: opacity .35s;
+    }
+ 
+    .overlay.open { opacity:1; pointer-events:all; }
+ 
+    .modal {
+      background: var(--off-black);
+      border: 1px solid rgba(0,180,0,.22);
+      max-width:480px; width:100%;
+      padding: 2.5rem;
+      position:relative;
+      box-shadow: 0 40px 100px rgba(0,0,0,.8), 0 0 60px rgba(0,150,0,.08);
+      transform:translateY(20px);
+      transition:transform .35s cubic-bezier(.22,1,.36,1);
+    }
+ 
+    .overlay.open .modal { transform:translateY(0); }
+ 
+    .modal-close {
+      position:absolute; top:1rem; right:1.2rem;
+      background:none; border:none;
+      color:rgba(255,255,255,.3); font-size:1.4rem;
+      cursor:pointer; transition:color .2s;
+    }
+ 
+    .modal-close:hover { color:#fff; }
+ 
+    .modal-tag {
+      font-family: 'Syne', sans-serif;
+      color:var(--gold); margin-bottom:.8rem;
+    }
+ 
+    .modal-title {
+      font-family: 'Syne', sans-serif;
+      font-size:2rem; font-weight:300;
+      line-height:1.1; margin-bottom:1.4rem;
+      color:#fff;
+    }
+ 
+    .modal-row {
+      display:flex; justify-content:space-between;
+      font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;
+      padding:.7rem 0; border-bottom:1px solid rgba(255,255,255,.05);
+      color:rgba(255,255,255,.45);
+    }
+ 
+    .modal-row span { color:#fff; font-weight:500; }
+ 
+    .modal-total {
+      display:flex; justify-content:space-between;
+      font-family: 'Syne', sans-serif;
+      margin-top:1.2rem; padding-top:.8rem;
+      border-top: 1px solid rgba(200,169,78,.3);
+      color: var(--gold);
+    }
+ 
+    .modal-btn {
+      margin-top:1.8rem; width:100%;
+      padding:1rem;
+      background: linear-gradient(135deg, var(--green), var(--green-l));
+      border:none; color:#fff;
+      font-family: 'Syne', sans-serif;
+      cursor:pointer;
+      transition: filter .3s;
+    }
+     
+    .modal-btn:hover { filter:brightness(1.18); }
+      /* Floating orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(80px);
+    opacity: 0.5;
+  }
+  .orb1 { width: 400px; height: 400px; background: rgba(13, 35, 7, 0.12); top: -100px; left: -100px; animation: orb1 20s ease-in-out infinite; }
+  .orb2 { width: 300px; height: 300px; background: rgba(24, 181, 10, 0.7); bottom: 100px; right: -50px; animation: orb2 15s ease-in-out infinite; }
+  @keyframes orb1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,40px)} }
+  @keyframes orb2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,-30px)} }
+ 
+    /* ── RESPONSIVE ── */
+    
+    @media(max-width:600px){
+      .cards-grid{ grid-template-columns:1fr; }
+      .hero-tag{ font-size:3.5rem; }
+    }
+  
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+ 
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+ 
+<nav>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    <a href="mi primera html.html">
+      <img src="https://upload.wikimedia.org/wikipedia/fr/thumb/8/85/Logo_Raja_Club_Athletic.svg/500px-Logo_Raja_Club_Athletic.svg.png"class="logo-dot"></a>
+    RAJA CLUB ATHLETIC
+  </div>
+  <ul class="nav-links">
+    <li><a href="raja2.html">STORE</a></li>
+    <li><a href="raja3.html">TICKETS</a></li>
+    <li><a href="#">DOCS</a></li>
+    <li><a href="#">BLOG</a></li>
+  </ul>
+  <button class="nav-cta">Empezar gratis</button>
+</nav>
+
+<div class="hero-grid-bg"></div>
+<video autoplay muted loop playsinline class="hero-video">
+  <source url="C:\Users\usuario3.N-1889.000\Desktop\pagina raja\raja.mp4" type="video/mp4">
+</video>
+ 
+<!-- ══ CARDS ══ -->
+<div class="section">
+  <p class="section-label">Calendrier 2025 – 2026</p>
+  <h2 class="section-title">Prochain <em>matchs à domicile</em></h2>
+  <div class="section-rule"></div>
+ 
+  <div class="cards-grid" id="cardsGrid"></div>
+</div>
+ 
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">Raja Club Athletic</div>
+  <p class="footer-copy">© 2025 Raja CA · Tous droits réservés · Casablanca, Maroc</p>
+</footer>
+ 
+<!-- ══ MODAL ══ -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <p class="modal-tag">Confirmer l'achat</p>
+    <h3 class="modal-title" id="modalTitle">Raja CA vs Wydad AC</h3>
+    <div class="modal-row">Zone sélectionnée <span id="modalZone">–</span></div>
+    <div class="modal-row">Date <span id="modalDate">–</span></div>
+    <div class="modal-row">Stade <span id="modalStade">–</span></div>
+    <div class="modal-row">Compétition <span id="modalComp">–</span></div>
+    <div class="modal-row">Quantité <span>1 billet</span></div>
+    <div class="modal-total">
+      <span>Total</span>
+      <span id="modalTotal">–</span>
+    </div>
+    <button class="modal-btn">Acheter maintenant</button>
+  </div>
+</div>
+ 
+<script>
+const matches = [
+  {
+    id:1,
+    away:"Wydad AC", awayCode:"WAC",
+    competition:"Botola Pro · Classique",
+    date:"15 Fév 2026", time:"17:00",
+    stadium:"Complexe Mohammed V",
+    featured:true, soldOut:false,
+    zones:[
+      {name:"Tribune Nord",    price:150},
+      {name:"Tribune VIP",     price:450},
+      {name:"Virage Sud",      price:80},
+    ]
+  },
+  {
+    id:2,
+    away:"FAR Rabat", awayCode:"FAR",
+    competition:"Botola Pro D1",
+    date:"22 Fév 2026", time:"19:30",
+    stadium:"Complexe Mohammed V",
+    featured:false, soldOut:false,
+    zones:[
+      {name:"Tribune Nord",    price:120},
+      {name:"Tribune VIP",     price:380},
+      {name:"Virage Sud",      price:60},
+    ]
+  },
+  {
+    id:3,
+    away:"FUS Rabat", awayCode:"FUS",
+    competition:"Coupe du Trône",
+    date:"1 Mar 2026", time:"16:00",
+    stadium:"Stade d'Honneur",
+    featured:false, soldOut:true,
+    zones:[
+      {name:"Tribune Nord",    price:100},
+      {name:"Tribune VIP",     price:300},
+      {name:"Virage Sud",      price:50},
+    ]
+  },
+  {
+    id:4,
+    away:"Moghreb Tétouan", awayCode:"MAT",
+    competition:"Botola Pro D1",
+    date:"8 Mar 2026", time:"18:00",
+    stadium:"Complexe Mohammed V",
+    featured:false, soldOut:false,
+    zones:[
+      {name:"Tribune Nord",    price:100},
+      {name:"Tribune VIP",     price:320},
+      {name:"Virage Sud",      price:50},
+    ]
+  },
+  {
+    id:5,
+    away:"RS Berkane", awayCode:"RSB",
+    competition:"Ligue des Champions CAF",
+    date:"19 Mar 2026", time:"20:00",
+    stadium:"Complexe Mohammed V",
+    featured:true, soldOut:false,
+    zones:[
+      {name:"Tribune Nord",    price:200},
+      {name:"Tribune VIP",     price:600},
+      {name:"Virage Sud",      price:100},
+    ]
+  },
+  {
+    id:6,
+    away:"Difaâ El Jadidi", awayCode:"DHJ",
+    competition:"Botola Pro D1",
+    date:"29 Mar 2026", time:"17:30",
+    stadium:"Stade Ibn Batouta",
+    featured:false, soldOut:false,
+    zones:[
+      {name:"Tribune Nord",    price:90},
+      {name:"Tribune VIP",     price:280},
+      {name:"Virage Sud",      price:45},
+    ]
+  }
+];
+ 
+const selected = {}; // matchId → zoneIndex
+ 
+function buildCards(){
+  const grid = document.getElementById('cardsGrid');
+  matches.forEach(m => {
+    selected[m.id] = 0;
+    const card = document.createElement('div');
+    card.className = 'card' + (m.featured?' featured':'') + (m.soldOut?' sold-out':'');
+    card.innerHTML = `
+      ${m.soldOut ? '<div class="sold-banner">Complet</div>' : ''}
+      <div class="card-top">
+        <div class="card-badge">
+          ${!m.soldOut ? '<span class="dot"></span>' : ''}
+          <span>${m.competition}</span>
+        </div>
+        <div class="card-matchup">
+          <div class="team">
+            <div class="team-emblem raja">RCA</div>
+            <div class="team-name">Raja CA</div>
+          </div>
+          <div class="vs-block">
+            <div class="vs-text">VS</div>
+            <div class="vs-date">${m.date}</div>
+          </div>
+          <div class="team">
+            <div class="team-emblem away">${m.awayCode}</div>
+            <div class="team-name">${m.away}</div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="card-info">
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Coup d'envoi · <span>${m.time}</span>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span>${m.stadium}</span>
+        </div>
+      </div>
+ 
+      <div class="card-select" id="zones-${m.id}">
+        ${m.zones.map((z,i)=>`
+          <button class="zone-btn${i===0?' active':''}" onclick="selectZone(${m.id},${i})" ${m.soldOut?'disabled':''}>
+            ${z.name}
+            <span class="zone-price">${z.price} MAD</span>
+          </button>
+        `).join('')}
+      </div>
+ 
+      <div class="card-footer">
+        <button class="buy-btn" onclick="${m.soldOut?'':'openModal('+m.id+')'}" ${m.soldOut?'disabled':''}>
+          ${m.soldOut ? 'Billetterie fermée' : 'Acheter un billet →'}
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+ 
+function selectZone(matchId, idx){
+  selected[matchId] = idx;
+  const container = document.getElementById('zones-'+matchId);
+  container.querySelectorAll('.zone-btn').forEach((b,i)=>{
+    b.classList.toggle('active', i===idx);
+  });
+}
+ 
+function openModal(matchId){
+  const m = matches.find(x=>x.id===matchId);
+  const z = m.zones[selected[matchId]];
+  document.getElementById('modalTitle').textContent = `Raja CA vs ${m.away}`;
+  document.getElementById('modalZone').textContent  = z.name;
+  document.getElementById('modalDate').textContent  = `${m.date} · ${m.time}`;
+  document.getElementById('modalStade').textContent = m.stadium;
+  document.getElementById('modalComp').textContent  = m.competition;
+  document.getElementById('modalTotal').textContent = `${z.price} MAD`;
+  document.getElementById('overlay').classList.add('open');
+}
+ 
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+}
+ 
+document.getElementById('overlay').addEventListener('click', e=>{
+  if(e.target===e.currentTarget) closeModal();
+});
+ 
+buildCards();
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+ 
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = (mx - 6) + 'px';
+    cursor.style.top = (my - 6) + 'px';
+  });
+ 
+  function animRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+ 
+  document.querySelectorAll('button, a').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2.5)';
+      cursor.style.opacity = '0.5';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      cursor.style.opacity = '1';
+    });
+  });
+ 
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.style.animation = 'fadeUp 0.7s ease both';
+    });
+  }, { threshold: 0.1 });
+ 
+  document.querySelectorAll('.feature-card').forEach((c, i) => {
+    c.style.opacity = '0';
+    c.style.animationDelay = i * 0.08 + 's';
+    observer.observe(c);
+    
+    
+  });
+  
+  
+</script>
+</script>
+</body>
+</html>

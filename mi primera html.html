@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAJA CLUB ATHLETIC</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --bg: #32623a;
+    --surface: hsl(130, 83%, 32%);
+    --surface2: #16c032;
+    --accent: #00ff11e2;
+    --accent2: #3ca935;
+    --accent3: #26850e;
+    --text: rgb(255, 255, 255);
+    --muted: #ffffffed;
+    --border: rgba(255,255,255,0.06);
+    --glow: rgba(12, 177, 89, 0.542);
+  }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: none;
+  }
+  .accessories {
+    background:fixed 
+      url(https://wallpapercave.com/wp/wp10091168.jpg);
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    height: 120vh;
+    margin: 0 ;
+    padding: 6rem 4rem;
+  }
+  .acc-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1rem; margin-top: 3rem;
+  }
+  .acc-card{
+    background: #111;
+    border-radius: 25px;
+    padding: 20px 10px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: 0.5s ease;
+    cursor: pointer;
+    border: 2px solid rgba(0,255,120,0.15);
+}
+
+/* Glow animation */
+.acc-card::before{
+    content: "";
+    position: absolute;
+    top: -120%;
+    left: -120%;
+    width: 300%;
+    height: 300%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(18, 94, 29, 0.689),
+        transparent
+    );
+    transform: rotate(25deg);
+    transition: 0.8s;
+}
+
+/* Hover */
+.acc-card:hover::before{
+    top: 80%;
+    left: 100%;
+}
+
+.acc-card:hover{
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0,255,120,0.35);
+    border-color: #046b3b;
+}
+
+/* Image circle */
+.acc-icon{
+    width: 240px;
+    height: 240px;
+    margin: auto;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #068423;
+    position: relative;
+    transition: 0.5s ease;
+    background: #000;
+}
+
+.acc-icon img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s ease;
+}
+
+/* Zoom image */
+.acc-card:hover .acc-icon img{
+    transform: scale(1.12) rotate(3deg);
+}
+
+/* Neon border */
+.acc-card:hover .acc-icon{
+    box-shadow:
+        0 0 15px #00ff88,
+        0 0 40px rgba(0,255,120,0.5);
+}
+
+/* Title */
+.acc-name{
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 25px;
+    color: rgb(71, 183, 118);
+    transition: 0.3s;
+}
+
+/* Price */
+.acc-price{
+    color: rgb(255, 255, 255);
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Text hover */
+.acc-card:hover .acc-name{
+    color: #00ff88;
+}
+ 
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.15s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 10px solid #33ff00;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s cubic-bezier(.25,.46,.45,.94);
+  }
+ 
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .logo-dot {
+    width: 50px; height: 54px;
+    border-radius: 100%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(0.8)} }
+ 
+   /* NAV */
+   nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    background: rgba(25, 70, 19, 0.464);
+  }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+ 
+  .nav-cta {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 40px;
+    border: 1px solid rgba(254, 255, 252, 0.641);
+    color: var(--accent);
+    background: transparent;
+    cursor: none;
+    transition: all 0.25s;
+    letter-spacing: 0.3px;
+  }
+  .nav-cta:hover {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    box-shadow: 0 0 30px rgba(147, 250, 109, 0.3);
+  }
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    text-align: center;
+    overflow: hidden;
+  }
+ 
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:fixed
+      url("https://wallpapercave.com/wp/wp10091163.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    height: 130vh;
+    margin: 0 ;
+    pointer-events: none;
+  }
+ 
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+    pointer-events: none;
+  }
+ 
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px;
+    border-radius: 40px;
+    border: 1px solid rgba(4, 95, 22, 0.83);
+    background: rgba(5, 176, 39, 0.725);
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.864);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+ 
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(20px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+ 
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(48px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -3px;
+    max-width: 900px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+ 
+  h1 .line2 {
+    display: block;
+    background: linear-gradient(120deg, var(--accent), var(--accent2), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+ 
+  .hero-sub {
+    font-size: 30px;
+    color: var(--muted);
+    max-width: 600px;
+    line-height: 5;
+    margin-top: 50px;
+    font-weight: 500;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+ 
+  .hero-actions {
+    display: flex; gap: 16px; margin-top: 48px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+ 
+  .btn-primary {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 16px 36px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, var(--accent), #0f3708c1);
+    color: #fff;
+    border: none;
+    cursor: none;
+    transition: all 0.25s;
+    box-shadow: 0 0 40px rgba(14, 178, 6, 0.421);
+    letter-spacing: 0.3px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 50px rgb(5, 218, 23); }
+ 
+  .btn-ghost {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 16px 28px;
+    border-radius: 40px;
+    background: linear-gradient(135deg, var(--accent), #0d4a02b5);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    cursor: none;
+    transition: all 0.25s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.15); }
+ 
+  /* Stats strip */
+  .stats {
+    display: flex; gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    margin-top: 80px;
+    overflow: hidden;
+    animation: fadeUp 0.8s 0.4s ease both;
+    width: 100%;
+    max-width: 1000px;
+  }
+  .stat {
+    flex: 1;
+    padding: 15px 15px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0px;
+    color: var(--text);
+    display: block;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+    display: block;
+  }
+ 
+  /* Features */
+  section {
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0, 0, 0, 0.678) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 80%, rgba(0, 0, 0, 0.644) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 25% at 20% 60%, rgba(22, 26, 23, 0.621) 0%, transparent 60%),
+      url("https://h24info.ma/wp-content/uploads/2020/01/RAJA7.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: repeat;
+    padding: 100px 48px;
+  }
+ 
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+ 
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 3.5vw, 52px);
+    letter-spacing: -2px;
+    line-height: 1.0;
+    max-width: 600px;
+    margin-bottom: 64px;
+  }
+ 
+ .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+ 
+  .feature-card {
+    padding: 40px 36px;
+    background: var(--surface);
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  } 
+  .feature-card:hover { background: var(--surface2); }
+  .feature-card:hover::before { opacity: 1; }
+ 
+  .feature-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    font-size: 20px;
+  }
+  .fi-purple { background: rgba(124,109,250,0.12); }
+  .fi-pink   { background: rgba(250,109,142,0.12); }
+  .fi-teal   { background: rgba(109,250,224,0.12); }
+  .fi-amber  { background: rgba(250,200,100,0.12); }
+  .fi-blue   { background: rgba(100,180,250,0.12); }
+  .fi-green  { background: rgba(100,220,130,0.12); }
+ 
+  .feature-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+  .feature-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+ 
+  /* CTA banner */
+  .cta-banner {
+    margin: 50px 50px 48px;
+    border-radius: 24px;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0, 0, 0, 0.678) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 80%, rgba(0, 0, 0, 0.644) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 25% at 20% 60%, rgba(22, 26, 23, 0.621) 0%, transparent 60%),
+      url("https://wallpapercave.com/wp/wp10091163.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: repeat;
+    padding: 100px 48px; 
+    
+    padding: 80px 64px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(0, 0, 0), transparent 70%);
+  }
+  .cta-left h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 40px;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .cta-left p {
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 300;
+  }
+    .view-all {
+    color: var(--verde-claro); text-decoration: none;
+    font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 600; display: flex; align-items: center; gap: 0.5rem;
+    transition: gap 0.3s;
+  }
+  .view-all:hover { gap: 1rem; }
+ 
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  footer p { font-size: 13px; color: var(--muted); }
+ 
+  /* Floating orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(80px);
+    opacity: 0.5;
+  }
+  .orb1 { width: 400px; height: 400px; background: rgba(13, 35, 7, 0.12); top: -100px; left: -100px; animation: orb1 20s ease-in-out infinite; }
+  .orb2 { width: 300px; height: 300px; background: rgba(24, 181, 10, 0.7); bottom: 100px; right: -50px; animation: orb2 15s ease-in-out infinite; }
+  @keyframes orb1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,40px)} }
+  @keyframes orb2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,-30px)} }
+</style>
+</head>
+<body>
+ 
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+ 
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+ 
+<nav>
+  <div class="logo">
+    <div class="logo-dot" ></div><a href="mi primera html.html"><img src="https://upload.wikimedia.org/wikipedia/fr/thumb/8/85/Logo_Raja_Club_Athletic.svg/500px-Logo_Raja_Club_Athletic.svg.png"class="logo-dot"></a>
+    RAJA CLUB ATHLETIC
+  </div>
+  <ul class="nav-links">
+    <li><a href="raja2.html">STORE</a></li>
+    <li><a href="raja3.html">TICKETS</a></li>
+    <li><a href="#">DOCS</a></li>
+    <li><a href="#">BLOG</a></li>
+  </ul>
+  <button class="nav-cta">Empezar gratis</button>
+</nav>
+ 
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+ 
+  <div class="badge">✦ NEW PAGE AND THE FIRST PAGE</div>
+ 
+  <h1 class="line2">
+    RAJA CLUB ATHLETIC
+    <span class="line2">RAJA STORE</span>
+  </h1>
+ 
+  <h1 class="stat-label">
+   THE FIRST PAGE STORE
+  </h1>
+ 
+  <div class="hero-actions">
+    <button class="btn-primary">Comenzar ahora →</button>
+    
+  </div>
+ 
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num">99.99%</span>
+      <span class="stat-label">Uptime garantizado</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">12 ms</span>
+      <span class="stat-label">Latencia media</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">10×</span>
+      <span class="stat-label">Más rápido en escalar</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">4.000+</span>
+      <span class="stat-label">Equipos activos</span>
+    </div>
+  </div>
+</div>
+ 
+
+ <!-- ACCESSORIES -->
+<section class="accessories" id="accesorios">
+  <div class="section-header">
+    <div>
+      <span class="section-tag">PALMARES</span>
+      <h2 class="section-title">TITULOS<br>RAJA CLUB ATHLETIC</h2>
+    </div>
+    <a href="rajadocs.html" class="view-all">Ver Todo →</a>
+  </div>
+  <div class="acc-grid">
+    <div class="acc-card">
+      <div class="acc-icon" ><img width="250px" height="200px" src="C:\Users\usuario3.N-1889.000\Desktop\pagina raja\ligamar.png"></div>
+      <div class="acc-name">13</div>
+      <div class="acc-price">BOTOLA PRO</div>
+    </div>
+
+    <div class="acc-card">
+     <div class="acc-icon" ><img width="250px" height="200px"src="C:\Users\usuario3.N-1889.000\Desktop\pagina raja\COUPEDUTRONE.png"></div>
+      <div class="acc-name">9</div>
+      <div class="acc-price">COUPE DU TRONE</div>
+    </div>
+    <div class="acc-card">
+      <div class="acc-icon" ><img width="250px" height="200px" src="C:\Users\usuario3.N-1889.000\Desktop\pagina raja\COUPE CAF.png"></div>
+      <div class="acc-name">3</div>
+      <div class="acc-price">LIGA DE CHAMPION DE LA CAF</div>
+    </div>
+    <div class="acc-card">
+      <div class="acc-icon" ><img width="250px" height="200px" src="C:\Users\usuario3.N-1889.000\Desktop\pagina raja\Supercopa de la CAF.png"></div>
+      <div class="acc-name">2</div>
+      <div class="acc-price">Supercopa de la CAF</div>
+    </div>
+  </div>
+</section>
+
+ 
+<div class="cta-banner">
+  <div class="cta-left">
+
+    <h2>ROPAS RAJA<br>CLUB ATHLETIC</h2>
+    <p>MÁS DE +100 PRODUCTO DE NUESTRO EQUIPO RAJA</p>
+  </div>
+  <button class="btn-primary" style="white-space:nowrap; flex-shrink:0;">Crear cuenta gratis →</button>
+</div>
+ 
+<footer>
+  <p>© 2026 ScaleOS — Construido con ♥ en Madrid</p>
+  <p style="font-size:12px;">Privacidad · Términos · Estado del sistema</p>
+</footer>
+ 
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+ 
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = (mx - 6) + 'px';
+    cursor.style.top = (my - 6) + 'px';
+  });
+ 
+  function animRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+ 
+  document.querySelectorAll('button, a').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2.5)';
+      cursor.style.opacity = '0.5';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      cursor.style.opacity = '1';
+    });
+  });
+ 
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.style.animation = 'fadeUp 0.7s ease both';
+    });
+  }, { threshold: 0.1 });
+ 
+  document.querySelectorAll('.feature-card').forEach((c, i) => {
+    c.style.opacity = '0';
+    c.style.animationDelay = i * 0.08 + 's';
+    observer.observe(c);
+  });
+</script>
+</body>
+</html>
